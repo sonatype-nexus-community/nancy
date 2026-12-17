@@ -31,5 +31,6 @@ External contributors:
 * [@s-spindler](https://github.com/s-spindler) (Stephan Spindler)
 * [@zendern](https://github.com/zendern) (Nathan Zender)
 * [@protoworlock69](https://github.com/protoworlock69) (Dahlia Gonzalez)
+* [@jackpenna7-lab](https://github.com/jackpenna7-lab) (Heidi Huettner)
 
 Possibly You!
