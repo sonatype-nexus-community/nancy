@@ -265,6 +265,38 @@ func TestGoListAgnosticHonorsConfigurableLimit(t *testing.T) {
 	}
 }
 
+func TestGoListAgnosticParsesUpdateMarkers(t *testing.T) {
+	goListOutput := `example.com/demo
+github.com/golang/protobuf v1.5.0 [v1.5.4] (deprecated)
+github.com/google/go-cmp v0.5.5 [v0.7.0]
+golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543 [v0.0.0-20240903120638-7835f813f4da]
+google.golang.org/protobuf v1.26.0-rc.1 [v1.36.12]
+example.com/retracted v1.2.3 (retracted) [v1.3.0]
+example.com/retracted-deprecated v2.0.0 (retracted) [v2.1.0] (deprecated)`
+
+	deps, err := GoListAgnostic(strings.NewReader(goListOutput), DefaultMaxStdInBytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	expected := []types.Projects{
+		{Name: "github.com/golang/protobuf", Version: "v1.5.0"},
+		{Name: "github.com/google/go-cmp", Version: "v0.5.5"},
+		{Name: "golang.org/x/xerrors", Version: "v0.0.0-20191204190536-9bdfabe68543"},
+		{Name: "google.golang.org/protobuf", Version: "v1.26.0-rc.1"},
+		{Name: "example.com/retracted", Version: "v1.2.3"},
+		{Name: "example.com/retracted-deprecated", Version: "v2.0.0"},
+	}
+	if len(deps.Projects) != len(expected) {
+		t.Fatalf("Expected %d dependencies, got %d", len(expected), len(deps.Projects))
+	}
+	for i, want := range expected {
+		if got := deps.Projects[i]; got != want {
+			t.Errorf("Dependency %d = %+v, want %+v", i, got, want)
+		}
+	}
+}
+
 func findProject(deps types.ProjectList, name string) (types.Projects, error) {
 	for _, s := range deps.Projects {
 		if s.Name == name {

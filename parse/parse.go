@@ -148,11 +148,7 @@ func parseSpaceSeparatedDependency(scanner *bufio.Scanner, deps *types.ProjectLi
 
 func addProjectDep(criteria func(s []string) bool, s []string, deps *types.ProjectList) {
 	if criteria(s) {
-		if len(s) > 3 {
-			deps.Projects = append(deps.Projects, types.Projects{Name: s[0], Version: s[4]})
-		} else {
-			deps.Projects = append(deps.Projects, types.Projects{Name: s[0], Version: s[1]})
-		}
+		deps.Projects = append(deps.Projects, types.Projects{Name: s[0], Version: s[1]})
 	}
 }
 

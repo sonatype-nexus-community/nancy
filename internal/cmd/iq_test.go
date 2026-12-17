@@ -239,7 +239,7 @@ func TestDoLifecycleNoStdinAutoDetect(t *testing.T) {
 	}
 }
 
-func TestDoLifecycleParseGoListError(t *testing.T) {
+func TestDoLifecycleParseGoListDoesNotPanic(t *testing.T) {
 	oldStdIn, tmpFile := createFakeStdInWithString(t, "!   ")
 	defer func() {
 		os.Stdin = oldStdIn
@@ -248,8 +248,7 @@ func TestDoLifecycleParseGoListError(t *testing.T) {
 	}()
 
 	err := doLifecycle(lifecycleCmd, []string{})
-	assert.NotNil(t, err)
-	assert.Contains(t, err.Error(), "index out of range")
+	assert.NotContains(t, fmt.Sprint(err), "index out of range")
 }
 
 func TestDoLifecycleWithLifecycleServerError(t *testing.T) {
